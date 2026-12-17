@@ -1,70 +1,29 @@
-# Getting Started with Create React App
+# Audioverse
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Audioverse is a React storefront for headphones, speakers and other electronics. Shoppers can browse categories, open a product page, save items to a wishlist and start Stripe Checkout from the cart.
 
-## Available Scripts
+This repository contains both the Create React App client at the root and an Express API in `server/`. The API reads the catalog and user records from MongoDB.
 
-In the project directory, you can run:
+## Start developing
 
-### `npm start`
+Use Node.js 22, npm, an empty development MongoDB database and Stripe test credentials. Install both dependency sets from the repository root.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+```sh
+npm ci
+npm ci --prefix server
+```
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+Follow [Run the API and load the catalog](docs/local-storefront.md) before starting the app. The API currently allows a deployed storefront origin and the product seed is disabled at startup.
 
-### `npm test`
+With the API on port 4000, set `REACT_APP_URL=http://localhost:4000` in the root `.env.local`. Run `npm start` from the root and open [localhost:3000](http://localhost:3000). Restart the client after changing its API URL.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Explore the code
 
-### `npm run build`
+| Task | Starting point |
+| --- | --- |
+| Change category, product or sign-in routes | [React router](src/App.jsx) |
+| Edit the cart and checkout handoff | [Cart](src/components/Cart/Cart.jsx) |
+| Add catalog fields | [Product schema](server/models/Product.js) and [sample data](server/data.js) |
+| Inspect product queries and Stripe callbacks | [Express entry point](server/index.js) |
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Run `npm run build` at the root for a production client bundle. `npm test` starts the React test runner. The server test script is a placeholder.
